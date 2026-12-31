@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Fuchiii ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #fff1f5, #ffd6e7);
+    color: #713b50;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+section {
+    padding: 65px 20px;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    color: #e75480;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+    color: #e75480;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+button {
+    border: none;
+    background: #e75480;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    background: #d63e70;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.hero p {
+    max-width: 600px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* PHOTO AND VIDEO GALLERY */
+.gallery {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.photo {
+    height: 280px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #f8c8d8;
+    box-shadow: 0 5px 18px rgba(180, 70, 110, 0.15);
+}
+
+.photo img,
+.photo video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px;
+}
+
+.photo img {
+    cursor: pointer;
+    transition: transform 0.4s;
+}
+
+.photo img:hover {
+    transform: scale(1.06);
+}
+
+.photo video {
+    background: #000;
+}
+
+/* LETTER */
+.letter {
+    max-width: 750px;
+    margin: auto;
+    background: rgba(255,255,255,0.65);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 5px 20px rgba(180,70,110,0.12);
+}
+
+.letter p {
+    white-space: pre-line;
+}
+
+/* FINAL SECTION */
+.final {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: floatUp 7s linear infinite;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* FULL SCREEN PHOTO VIEWER */
+#viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 15px;
+}
+
+#viewer img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+#viewer span {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* TABLET */
+@media (max-width: 750px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .photo {
+        height: 220px;
+    }
+
+    .letter {
+        padding: 25px 18px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 420px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .photo {
+        height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section class="hero" id="intro">
+    <h1>Hey Fuchiii ❤️</h1>
+
+    <p>
+        Before this year ends, I have something special for you.
+        A little surprise filled with memories, smiles and love.
+    </p>
+
+    <button onclick="startSurprise()">
+        Open Your Surprise 💌
+    </button>
+</section>
+
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" class="hidden">
+
+    <!-- WELCOME -->
+    <section>
+        <h1>Happy New Year 2027! 🎆</h1>
+
+        <p>
+            Another year, another chapter, and more memories to make.
+            I'm really glad to have you in my life. ❤️
+        </p>
+    </section>
+
+
+    <!-- PHOTO AND VIDEO GALLERY -->
+    <section>
+        <h2>Our Memories 📸</h2>
+
+        <div class="gallery">
+
+            <!-- PHOTO 1 -->
+            <div class="photo">
+                <img src="./memory1.png" alt="Memory 1"
+                     onclick="openViewer(this)">
+            </div>
+
+            <!-- PHOTO 2 -->
+            <div class="photo">
+                <img src="./memory2.png" alt="Memory 2"
+                     onclick="openViewer(this)">
+            </div>
+
+            <!-- PHOTO 3 -->
+            <div class="photo">
+                <img src="./memory3.png" alt="Memory 3"
+                     onclick="openViewer(this)">
+            </div>
+
+            <!-- PHOTO 4 -->
+            <div class="photo">
+                <img src="./memory4.png" alt="Memory 4"
+                     onclick="openViewer(this)">
+            </div>
+
+            <!-- PHOTO 5 -->
+            <div class="photo">
+                <img src="./memory5.jpg" alt="Memory 5"
+                     onclick="openViewer(this)">
+            </div>
+
+            <!-- PHOTO 6 -->
+            <div class="photo">
+                <img src="./memory6.png" alt="Memory 6"
+                     onclick="openViewer(this)">
+            </div>
+
+            <!-- VIDEO 1 -->
+            <div class="photo">
+                <video controls playsinline muted preload="metadata">
+                    <source src="./video1.mp4" type="video/mp4">
+                </video>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LETTER -->
+    <section>
+        <h2>A Little Message For You 💌</h2>
+
+        <div class="letter">
+            <p>
+Dear Fuchiii,
+
+I don't know how to explain how much you means to me.
+
+Thank you for all the laughs, silly conversations, random moments, anger, fights, call, ml together
+and memories that made ordinary days special.
+
+No matter how crazy things get, I hope we never lose this bond.✌️
+
+I hope 2027 brings you endless happiness, success, good health
+and everything your heart wishes for.
+
+Keep smiling, keep shining and never change the beautiful person
+you are.😚
+
+And remember, you have someone who will always wish the best for you.❤️
+
+I never have meet a sweet girl like you. Your love your care Thank you for everything.😽
+
+Happy New Year, Fuchiii! ❤️
+
+With lots of love,
+Your Favourite Xunu 😂
+            </p>
+        </div>
+    </section>
+
+
+    <!-- FINAL SURPRISE -->
+    <section class="final">
+        <h1>Here's To Us! 🥂</h1>
+
+        <p>
+            More laughter, more madness, more memories
+            and another beautiful year of friendship.
+        </p>
+
+        <h2 style="margin-top:25px;">
+            Happy New Year, Fuchiii! ❤️
+        </h2>
+
+        <button onclick="celebrate()">
+            One Last Surprise 🎉
+        </button>
+
+        <p id="finalMessage" style="margin-top:25px;"></p>
+    </section>
+
+</div>
+
+
+<!-- FULL SCREEN PHOTO VIEWER -->
+<div id="viewer" onclick="closeViewer()">
+    <span>&times;</span>
+    <img id="viewerImage" src="" alt="Memory">
+</div>
+
+
+<script>
+
+/* START SURPRISE */
+function startSurprise() {
+    document.getElementById("intro").style.display = "none";
+
+    document.getElementById("mainContent")
+        .classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+}
+
+
+/* FORCE VIDEO TO STAY MUTED */
+document.querySelectorAll("video").forEach(video => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.volume = 0;
+
+    video.addEventListener("volumechange", function() {
+        video.muted = true;
+        video.volume = 0;
+    });
+});
+
+
+/* OPEN PHOTO */
+function openViewer(img) {
+    document.getElementById("viewerImage").src = img.src;
+
+    document.getElementById("viewer").style.display = "flex";
+}
+
+
+/* CLOSE PHOTO */
+function closeViewer() {
+    document.getElementById("viewer").style.display = "none";
+}
+
+
+/* FINAL CELEBRATION */
+function celebrate() {
+    document.getElementById("finalMessage").innerHTML =
+        "You are one of my favourite people. Never forget that! ❤️🥹";
+
+    for (let i = 0; i < 35; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+
+/* FLOATING HEARTS */
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const emojis = ["❤️", "💕", "💗", "💖", "🥹", "✨"];
+
+    heart.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+
+/* BACKGROUND HEARTS */
+setInterval(createHeart, 1200);
+
+
+/* CLOSE VIEWER WITH ESCAPE KEY */
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeViewer();
+    }
+});
+
+</script>
+
+</body>
+</html>
